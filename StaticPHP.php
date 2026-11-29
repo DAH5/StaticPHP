@@ -844,7 +844,7 @@ HTML;
 
 		$this->processMetaDataPlaceHolders( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $input_file_contents, $metadata, $input_file_contents );
 
-		if( $file_extension == '.php' || $file_extension == '.html' || $file_extension == '.htm' || $file_extension == '.css' )
+		if( $file_extension == '.php' || $file_extension == '.html' || $file_extension == '.htm' || $file_extension == '.css' || $file_extension == '.md' )
 		{
 			$input_file_contents = $this->processFunctionalBlocks( $input_file_contents, $metadata );
 		}
