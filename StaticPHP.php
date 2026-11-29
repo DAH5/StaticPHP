@@ -707,6 +707,12 @@ HTML;
 			if( $metadata['friendly_urls'] == "false" )
 				$friendly_urls = false;
 		}
+
+		// Ensure Markdown files are converted to HTML accordingly.
+		if( substr( $path_to_output_file, -3 ) == ".md" )
+		{
+			$path_to_output_file = substr( $path_to_output_file, 0, -3 ) . ".html";
+		}
 		
 		// Check if friendly URLs are enabled.
 		if( $friendly_urls )
@@ -1607,7 +1613,7 @@ HTML;
 				continue;
 			}
 
-			if( substr( $dirItem, -4 ) !== ".php" && substr( $dirItem, -5 ) !== ".html" )
+			if( substr( $dirItem, -4 ) !== ".php" && substr( $dirItem, -5 ) !== ".html" && substr( $dirItem, -4 ) !== ".htm" && substr( $dirItem, -3 ) !== ".md" )
 			{
 				continue;
 			}
