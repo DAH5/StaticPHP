@@ -303,7 +303,6 @@ HTML;
 
 				$this->processMetaData( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $resultsHTML, $metadata, $resultsHTML );
 				$this->processMetaDataPlaceHolders( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $resultsHTML, $metadata, $resultsHTML );
-				$this->processMetaDataPlaceHolders( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $resultsHTML, $this->globalMetaData, $resultsHTML, 'StaticPHP' );
 				$resultsHTML = $this->processFunctionalBlocks( $resultsHTML, $metadata );
 
 				$should_minify = $this->minify_html;
@@ -1065,6 +1064,7 @@ HTML;
 
 		$this->processMetaData( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $htmlContent, $metadata, $htmlContent );
 		$this->processMetaDataPlaceHolders( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $htmlContent, $metadata, $htmlContent, 'metadata' );
+		$this->processMetaDataPlaceHolders( $this->metaDataDelimiter, $this->metaDataClosingDelimiter, $htmlContent, $this->globalMetaData, $htmlContent, 'StaticPHP' );
 
 		$should_minify = $this->minify_html;
 
