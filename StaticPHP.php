@@ -446,7 +446,7 @@ HTML;
 				continue;
 			}
 
-			if( is_file( $path_to_input_directory_item ) && ! is_file( $path_to_output_directory_item ) && substr( $directory_item, -5 ) == ".html" )
+			if( is_file( $path_to_input_directory_item ) && ! is_file( $path_to_output_directory_item ) && ( substr( $directory_item, -5 ) == ".html" || substr( $directory_item, -4 ) == ".htm" ) )
 			{
 				$this->processFile( $path_to_input_directory_item, $path_to_output_directory_item );
 				continue;
