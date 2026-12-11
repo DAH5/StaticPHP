@@ -1702,6 +1702,13 @@ HTML;
 			$this->processOutputPath( $fileURI, $metadata, $friendly_urls );
 
 			$fileURI = str_replace( [ $output_dir_path, "index.html", "\\" ], [ "", "", "/" ], $fileURI );
+
+			$fileUriExtension = $this->getFileExtensionFromPath( $dirItemPath );
+
+			if( in_array( $fileUriExtension, $this->apply_build_id_to_file_extensions ) )
+			{
+				$fileURI = substr( $fileURI, 0, -strlen( $fileUriExtension ) ) . "." . $this->buildID . $fileUriExtension;
+			}
 			
 			$metadata[ 'uri' ] = $fileURI;
 			
