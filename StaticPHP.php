@@ -713,6 +713,9 @@ HTML;
 		{
 			$path_to_output_file = substr( $path_to_output_file, 0, -3 ) . ".html";
 		}
+
+		if( substr( $path_to_output_file, -4 ) != ".htm" && substr( $path_to_output_file, -5 ) != ".html" )
+			return;
 		
 		// Check if friendly URLs are enabled.
 		if( $friendly_urls )
