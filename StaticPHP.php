@@ -1614,7 +1614,22 @@ HTML;
 				continue;
 			}
 
-			if( substr( $dirItem, -4 ) !== ".php" && substr( $dirItem, -5 ) !== ".html" && substr( $dirItem, -4 ) !== ".htm" && substr( $dirItem, -3 ) !== ".md" )
+			$supportedFileExtensions = array( ".php", ".html", ".htm", ".md" );
+			$fileExtension = $this->getFileExtensionFromPath( $dirItemPath );
+
+			if( isset( $params[ 'file-extensions' ] ) && $params[ 'file-extensions' ] )
+			{
+				if( isset( $params[ 'file-extensions-split' ] ) && $params[ 'file-extensions-split' ] )
+				{
+					$supportedFileExtensions = explode( $params[ 'file-extensions-split' ], $params[ 'file-extensions' ] );
+				}
+				else
+				{
+					$supportedFileExtensions = array( $params[ 'file-extensions' ] );
+				}
+			}
+
+			if( ! in_array( $fileExtension, $supportedFileExtensions ) && ! in_array( "*", $supportedFileExtensions ) )
 			{
 				continue;
 			}

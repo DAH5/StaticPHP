@@ -132,6 +132,44 @@ Item Name: --- loop.item-name ---
 
 In the above example, only items containing the MetaData key `category` with a value of `random` fill be displayed. This is useful for blog post listings for a specific category.
 
+#### File Extensions
+
+By default, StaticPHP supports `.php`, `.html`, `.htm`, and `.md` files in directory loops, but you can customise this list using the `file-extensions` parameter and optionally specifying the `file-extensions-split` parameter as a delimiter within that list to split them up by.
+
+For example, say you wanted to display a bunch of images on a page, you could do something like this.
+
+```html
+--- loop( dir = "src/items", file-extensions = ".png|.jpg", file-extensions-split = "|" ) ---
+<p><img src="--- loop.uri ---" alt="--- loop.uri ---"></p>
+--- endloop ---
+```
+
+The above will display all `.png` and `.jpg` files, one per line, using the HTML paragraph and image tags, with the file extensions split using the `|` character.
+
+Please note that due to how Functional Blocks work, commas (`,`) cannot be used as delimiters.
+
+You only need to include the `file-extensions-split` parameter if you have multiple file extensions you want to include, if there is only one in your case, you don't need to specify a splitting delimiter.
+
+```html
+--- loop( dir = "src/items", file-extensions = ".png" ) ---
+<p><img src="--- loop.uri ---" alt="--- loop.uri ---"></p>
+--- endloop ---
+```
+
+The above will display only `.png` files and does not use the `file-extensions-split` parameter.
+
+**Wildcard - All Files**
+
+You can even list every file within a directory using an asterisk as the file extensions value.
+
+```html
+--- loop( dir = "src/items", file-extensions = "*" ) ---
+<p>--- loop.uri ---</p>
+--- endloop ---
+```
+
+Ignored items will still be respected. More on [Ignoring Items](#ignoring-items).
+
 ### MetaData List Items
 
 To iterate through each item in a MetaData List, define the list in the metadata block at the top of the page, then use the Loop Functional Block with the parameter `metadata` set to the value of the metadata key that holds the list, and use the `loop.item` placeholder to display the contents of that item.
