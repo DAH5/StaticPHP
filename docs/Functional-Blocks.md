@@ -36,15 +36,24 @@ Put anything here.
 
 The rest of this page will assume `---` for both the open and close delimiters to keep things simple, just remember to swap them out accordingly.
 
-Back to [Available Functional Blocks](#available-functional-blocks)
+Back to [Available Functional Blocks](#available-functional-blocks).
 
 ## The Loop Functional Block
 
 The `loop` block allows you to iterate through a list of items and display information for each item as you define.
 
+- [Directory Contents](#directory-contents)
+- [MetaData Lists Items](#metadata-list-items)
+
 ### Directory Contents
 
 Use the `dir` parameter to loop through each file in a directory. You can specify an absolute path or a relative path (without a leading slash). Relative paths are relative to the location of the StaticPHP file, not the file containing the loop block.
+
+- [Sorting Order](#sorting-order)
+- [Outputing JSON](#outputting-json)
+- [Ignoring Items](#ignoring-items)
+- [Filtering Items](#filtering-items)
+- [File Extensions](#file-extensions)
 
 You can access MetaData within each file using placeholders prefixed with "loop" instead of "metadata."
 
@@ -76,6 +85,8 @@ Item Name: --- loop.item-name ---
 --- endloop ---
 ```
 
+Back to [Directory Contents](#directory-contents).
+
 #### Outputting JSON
 
 You can make the loop results available as a JSON file by setting the `json` parameter to the desired file path. Similar to `dir`, this path can be relative to StaticPHP or absolute.
@@ -90,6 +101,8 @@ Item Name: --- loop.item-name ---
 --- endloop ---
 ```
 
+Back to [Directory Contents](#directory-contents).
+
 #### Ignoring Items
 
 You can specify additional items for the loop to ignore using the `ignores` parameter. This parameter takes a semicolon-separated list of items to ignore, optionally with spaces for readability.
@@ -103,6 +116,8 @@ Item Name: --- loop.item-name ---
 
 --- endloop ---
 ```
+
+Back to [Directory Contents](#directory-contents).
 
 #### Filtering Items
 
@@ -129,6 +144,8 @@ Item Name: --- loop.item-name ---
 
 --- endloop ---
 ```
+
+Back to [Directory Contents](#directory-contents).
 
 In the above example, only items containing the MetaData key `category` with a value of `random` fill be displayed. This is useful for blog post listings for a specific category.
 
@@ -170,7 +187,13 @@ You can even list every file within a directory using an asterisk as the file ex
 
 Ignored items will still be respected. More on [Ignoring Items](#ignoring-items).
 
+Back to [Directory Contents](#directory-contents).
+
 ### MetaData List Items
+
+You can define lists inside the MetaData block and then iterate through those items using the Loop Functional Block.
+
+- [Splitting List Items](#splitting-list-items)
 
 To iterate through each item in a MetaData List, define the list in the metadata block at the top of the page, then use the Loop Functional Block with the parameter `metadata` set to the value of the metadata key that holds the list, and use the `loop.item` placeholder to display the contents of that item.
 
@@ -246,11 +269,16 @@ The above code should output something similar to this:
 </div>
 ```
 
-Back to [Available Functional Blocks](#available-functional-blocks)
+Back to [MetaData List Items](#metadata-list-items) or [Available Functional Blocks](#available-functional-blocks).
 
 ## The If Functional Block
 
 The `if` functional block allows you to perform conditional checks on MetaData.
+
+- [Example of Use](#example-of-use)
+- [Checking the Key Only](#checking-the-key-only)
+- [Negation Checking](#negation-checking)
+- [Multiple Conditions](#multiple-conditions)
 
 ### Example of Use
 
@@ -276,6 +304,8 @@ When the condition is true, it will output the content inside.
 <p>This is the home page.</p>
 ```
 
+Back to [The If Functional Block](#the-if-functional-block).
+
 ### Checking the Key Only
 
 The IF functional block can be used to only check if the key exists. Assume you want to output the page title, and have the following MetaData...
@@ -300,6 +330,8 @@ When the condition is true, it will output the content inside.
 <h1>Welcome</h1>
 ```
 
+Back to [The If Functional Block](#the-if-functional-block).
+
 ### Negation Checking
 
 Check if a MetaData key is NOT set, or if the value of that key is NOT a specific value.
@@ -319,6 +351,8 @@ Another examaple, check if the current page is NOT `home`.
 <p>This is not the home page.</p>
 --- endif ---
 ```
+
+Back to [The If Functional Block](#the-if-functional-block).
 
 ### Multiple Conditions
 
@@ -357,11 +391,14 @@ if( ( $current_page == "home" && $show_greeting == "true" ) || ( $current_page =
 
 The if functional block is currently limited to this basic functionality. The functionality may get extended in the future.
 
-Back to [Available Functional Blocks](#available-functional-blocks)
+Back to [The If Functional Block](#the-if-functional-block) or [Available Functional Blocks](#available-functional-blocks).
 
 ## The Snippet Functional Block
 
 Snippet functional blocks are code snippets that can be defined in once place and reused anywhere on the page. If you want them to be usable on all pages, try putting them in a base layout. More on base layouts on the [MetaData](MetaData.md) page.
+
+- [Defining a Snippet](#defining-a-snippet)
+- [Using a Snippet](#using-a-snippet)
 
 ### Defining a Snippet
 
@@ -375,6 +412,8 @@ An example is as follows:
 --- endsnippet ---
 ```
 
+Back to [The Snippet Functional Block](#the-snippet-functional-block).
+
 ### Using a Snippet
 
 To use a snippet somewhere, the syntax is similar to MetaData Placeholders, except using the `snippet` prefix and the identifier for that snippet.
@@ -387,7 +426,7 @@ As an example, you can recall and reuse the above code snippet as follows:
 
 Find out more about MetaData Placeholders on the [MetaData](MetaData.md) page.
 
-Back to [Available Functional Blocks](#available-functional-blocks)
+Back to [The Snippet Functional Block](#the-snippet-functional-block) or [Available Functional Blocks](#available-functional-blocks).
 
 ## More Features Coming Soon
 

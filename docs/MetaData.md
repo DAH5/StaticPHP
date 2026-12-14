@@ -12,6 +12,8 @@ MetaData is an area at the top of your source files where you can store informat
 
 To define MetaData, place it at the top of your file with the first line being the MetaData delimiter set in your build configuration. If you haven't defined a delimiter yet, follow the instructions on the [Getting Started](Getting-Started.md) page, or use the default delimiter of triple hyphens (---).
 
+- [MetaData Lists](#metadata-lists)
+
 Here is an example of MetaData at the top of a source file:
 
 ```
@@ -66,6 +68,13 @@ change_log:
 ## Using Placeholders
 
 You can display MetaData values using placeholders. These are formed using the MetaData delimiter on either end, the word `metadata`, a dot, and then the key name. StaticPHP will replace this with the value associated with that key during the build process.
+
+- [HTML and PHP Files](#html-and-php-files)
+- [CSS Files](#css-files)
+- [JavaScript Files](#javascript-files)
+- [First MetaData List Item](#first-metadata-list-item)
+- [Inside MetaData Values](#inside-metadata-values)
+- [Placeholders with Different Open and Close Delimiters](#placeholders-with-different-open-and-close-delimiters)
 
 ### HTML and PHP Files
 
@@ -143,7 +152,7 @@ var metadata = document.getElementById( 'metadata' );
 metadata.innerHTML = 'Hello, world!';
 ```
 
-### MetaData Lists
+### First MetaData List Item
 
 Display the first item in a list with a MetaData Placeholder.
 
@@ -208,13 +217,27 @@ some_value: some value
 
 Special MetaData keys are used internally by StaticPHP to modify its behavior. Defining these keys with specific values allows you to customize the build process.
 
+- [Overriding Friendly URLs](#overriding-friendly-urls)
+- [Custom Output Path](#custom-output-path)
+- [Base Layouts](#base-layouts)
+- [Code Minification Override](#code-minification-override)
+- [Minify In-Place Override](#minify-in-place-override)
+- [Markdown Link Fragment Prefix](#markdown-link-fragment-prefix)
+- [Global MetaData](#global-metadata)
+
+[Jump to Section](#jump-to-section)
+
 ### Overriding Friendly URLs
 
 As explained on the [Getting Started](Getting-Started.md) page, you can set friendly URLs globally. However, you can override this setting on a per-page basis by setting the `friendly_urls` MetaData key to `true` or `false`.
 
+[Back to Special MetaData](#special-metadata)
+
 ### Custom Output Path
 
 By default, StaticPHP uses the Friendly URLs setting to determine the output path. To specify a custom output path for a page, set the `custom_output_path` MetaData key to the desired path.
+
+[Back to Special MetaData](#special-metadata)
 
 ### Base Layouts
 
@@ -256,6 +279,8 @@ content_placeholder: {{ content }}
   </body>
 </html>
 ```
+
+[Back to Special MetaData](#special-metadata)
 
 ### Code Minification Override
 
@@ -305,6 +330,8 @@ function minification()
 }
 ```
 
+[Back to Special MetaData](#special-metadata)
+
 ### Minify In-Place Override
 
 Exclusive to CSS and JavaScript files, you can control on a per-file basis whether the contents of the file are output in minified form, or as-is with the minified varient in a separate file, overriding the global build config setting. Set `minify_inplace` to `true` to replace output with minified version, and set to `false` to output to a separate file ending in `.min.css` and `.min.js` respectively.
@@ -337,13 +364,13 @@ function minification()
 
 In some editors, the MetaData code in these files may flag errors or warnings, these can be safely ignored, as the MetaData settings at the top of the files are always removed from output.
 
-[Jump to Section](#jump-to-section)
+[Back to Special MetaData](#special-metadata)
 
 ### Markdown Link Fragment Prefix
 
 Exclusive to Markdown files, the `link_fragment_prefix` special metadata key can be used to specify a prefix to be prepended to the start of fragment link hrefs to assist in situations where normal anchor links may not work as expected, such as when using the HTML `<base>` tag, for example.
 
-[Jump to Section](#jump-to-section)
+[Back to Special MetaData](#special-metadata)
 
 ### Global MetaData
 
@@ -358,6 +385,8 @@ Access Global MetaData values using placeholders and the `StaticPHP` namespace.
 Currently, the `StaticPHP` namespace provides one key: `BuildID`.
 
 Replace `key` with `BuildID` to access the unique identifier generated at the beginning of each StaticPHP build.
+
+[Back to Special MetaData](#special-metadata)
 
 ## Conclusion
 
